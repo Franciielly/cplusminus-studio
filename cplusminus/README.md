@@ -1,334 +1,129 @@
-# c+-
+# C+- Studio
 
-Linguagem interpretada, escrita em Python, com foco educacional no estudo de
-expressões matemáticas e no funcionamento de um interpretador. O projeto
-permite executar cálculos, armazenar valores em variáveis e acompanhar a
-resolução de expressões com o comando `explicar(...)`.
+O **C+- Studio** é uma interface gráfica desenvolvida em Python com Tkinter para a linguagem de programação C+-. Seu objetivo é facilitar a escrita, execução e visualização de programas, oferecendo um ambiente mais intuitivo para o aprendizado e a utilização da linguagem.
 
-A implementação é didática: separa análise léxica, análise sintática,
-representação por Árvore Sintática Abstrata (AST) e avaliação. Não utiliza
-`eval()` nem dependências externas.
+A interface complementa o interpretador C+-, permitindo que o usuário escreva seus códigos em um editor, execute os comandos e acompanhe os resultados sem precisar utilizar diretamente o terminal interativo.
 
-> O nome `c+-` é o identificador usado neste repositório. Antes da publicação
-> do artigo, o grupo deve confirmar a escolha do nome, pois existem linguagens
-> anteriores com nomes semelhantes, como C--.
+## Funcionalidades
 
-## Requisitos e instalação
+### Editor de código
+- Área para escrever e editar programas na linguagem C+-.
+- Execução do código diretamente pela interface.
+- Possibilidade de limpar o conteúdo do editor.
+
+### Execução e resultados
+- Execução de programas utilizando o interpretador C+-.
+- Exibição dos resultados dos comandos `mostrar(...)`.
+- Apresentação da resolução passo a passo das expressões por meio de `explicar(...)`.
+- Exibição de mensagens de erro da linguagem quando ocorre algum problema durante a execução.
+- Área de saída independente do editor, com opção para limpar os resultados.
+
+### Painel de variáveis
+- Exibição das variáveis utilizadas durante a execução.
+- Visualização dos nomes, valores e tipos das variáveis.
+- Atualização do painel após a execução do programa.
+
+## Tecnologias utilizadas
+
+- **Python:** linguagem utilizada no desenvolvimento da interface e do interpretador.
+- **Tkinter:** biblioteca utilizada para a construção da interface gráfica.
+- **C+-:** linguagem de programação interpretada integrada à interface.
+
+## Estrutura do projeto
+
+```text
+cplusminus-studio/
+│
+├── cplusminus/
+│   ├── __init__.py
+│   ├── ast_nodes.py
+│   ├── errors.py
+│   ├── evaluator.py
+│   ├── lexer.py
+│   ├── parser.py
+│   └── repl.py
+│
+├── interface/
+│   ├── __init__.py
+│   └── app.py
+│
+├── tests/
+│
+├── examples/
+│
+└── README.md
+```
+
+*Observação: a estrutura acima representa a organização prevista do projeto. Ajuste os arquivos conforme a estrutura efetivamente publicada no repositório.*
+
+## Requisitos
 
 - Python 3.11 ou superior.
-- Nenhuma dependência externa.
-
-Baixe/clique em Code > Download ZIP no GitHub, extraia o projeto e abra o
-terminal na pasta que contém `cplusminus/` e `tests/`.
+- Tkinter disponível na instalação do Python.
+- Interpretador C+- presente no projeto.
+- Nenhuma dependência externa adicional para a interface.
 
 ## Como executar
 
-### Terminal interativo (REPL)
+1. Baixe o projeto pelo GitHub, utilizando a opção **Code > Download ZIP**, e extraia os arquivos.
+2. Abra o terminal na pasta raiz do projeto.
+3. Execute o comando:
 
-```console
-python -m cplusminus
+```bash
+python -m interface.app
 ```
 
-Exemplo:
+A janela do C+- Studio será aberta, permitindo escrever e executar programas.
+
+## Exemplo de código
+
+O exemplo abaixo demonstra a utilização de variáveis, operações matemáticas, exibição de resultados, explicação de expressões e estruturas condicionais.
 
 ```text
-c+-> cria total = 2 + 3 * 4
-c+-> mostrar(total)
-14
-c+-> explicar(2 + 3 * 4)
-Resolucao passo a passo:
-1. 3 * 4 = 12
-2. 2 + 12 = 14
-Resultado final: 14
-c+-> total = total + 6
-c+-> mostrar(total)
-20
-c+-> sair
-```
-
-O REPL mantém as variáveis durante a sessão. Linhas vazias e comentários são
-ignorados. Use `sair`, Ctrl+C ou fim de entrada para encerrar.
-
-### Executar uma expressão
-
-```console
-python -m cplusminus "2 + 3 * 4"
-python -m cplusminus -- "-2 + 3"
-```
-
-O separador `--` permite informar expressões que começam com sinal de menos.
-
-### Executar um arquivo
-
-Crie um arquivo com extensão `.cpm`, por exemplo `aula.cpm`:
-
-```text
-# Calcula a media de duas notas
+cria aluno = "Maria"
 cria nota1 = 8
 cria nota2 = 6
 cria media = (nota1 + nota2) / 2
 
+mostrar("Aluno: " + aluno)
 mostrar("Media: " + media)
+
 explicar((nota1 + nota2) / 2)
-```
 
-Execute:
-
-```console
-python -m cplusminus --file aula.cpm
-```
-
-O arquivo é validado antes da execução. Erros de sintaxe impedem que os
-comandos anteriores sejam executados parcialmente.
-
-## Recursos da linguagem
-
-### Valores e expressões
-
-- Números inteiros: `0`, `12`, `345`.
-- Números decimais: `0.5`, `3.14`.
-- Textos entre aspas simples ou duplas: `"Ola"` ou `'Ola'`.
-- Operadores aritméticos: `+`, `-`, `*`, `/`.
-- Operadores de comparação: `==`, `!=`, `<`, `<=`, `>`, `>=`.
-- Sinais unários: `-5`, `+3`, `-(2 + 4)`.
-- Parênteses para agrupar expressões: `(2 + 3) * 4`.
-
-A multiplicação e a divisão têm precedência sobre adição e subtração.
-Operadores binários de mesma precedência são avaliados da esquerda para a
-direita. Assim, `2 + 3 * 4` resulta em `14`, e `10 - 3 - 2` resulta em `5`.
-
-A divisão `/` produz um número decimal (`7 / 2` resulta em `3.5`). Os valores
-decimais usam o tipo `float` do Python; por isso, podem existir aproximações,
-como em `0.1 + 0.2`.
-
-### Variáveis
-
-Declare uma variável com `cria`:
-
-```text
-cria total = 2 + 3 * 4
-```
-
-Atualize uma variável já existente com `=`:
-
-```text
-total = total + 6
-mostrar(total)
-```
-
-Regras:
-- `cria` só pode declarar um nome uma vez.
-- Uma segunda declaração com o mesmo nome gera erro.
-- `=` atualiza somente uma variável que já foi declarada.
-- Usar uma variável inexistente gera erro.
-- A declaração e a atribuição não exibem automaticamente seus valores.
-
-### Exibição e explicação
-
-`mostrar(expressao)` avalia e exibe o resultado:
-
-```text
-mostrar(2 + 3 * 4)
-```
-
-`explicar(expressao)` apresenta as operações intermediárias na ordem em que
-são resolvidas:
-
-```text
-explicar(2 + 3 * 4)
-```
-
-Saída:
-
-```text
-Resolucao passo a passo:
-1. 3 * 4 = 12
-2. 2 + 12 = 14
-Resultado final: 14
-```
-
-O comando usa a AST produzida pelo parser. A árvore representa a estrutura
-da expressão e permite visitar primeiro os nós internos (por exemplo,
-`3 * 4`) antes de apresentar a operação externa (`2 + 12`).
-
-`explicar` e `mostrar` são palavras reservadas, não funções definidas pelo
-usuário. Os parênteses delimitam a expressão que cada comando recebe.
-`cria` é uma declaração e, por isso, usa a forma `cria nome = expressao`,
-sem parênteses.
-
-Se a expressão não tiver operadores, `explicar` informa que não há operações
-intermediárias e apresenta o resultado final.
-
-### Textos
-
-O operador `+` concatena textos. Se um dos operandos for texto, os valores
-são convertidos para texto:
-
-```text
-mostrar("Resultado: " + (2 + 3))
-```
-
-Saída:
-
-```text
-Resultado: 5
-```
-
-Os operadores `-`, `*` e `/` exigem números. Os escapes aceitos em textos
-são `\\`, `\"`, `\'`, `\n`, `\r` e `\t`. Textos não podem atravessar linhas.
-
-### Condicionais
-
-A palavra `se` executa um comando quando a condição numérica é diferente de
-zero. O valor `0` representa falso. Uma condição textual gera uma mensagem
-de erro explicativa.
-
-Forma de uma linha:
-
-```text
-cria idade = 20
-se idade >= 18 mostrar("maior de idade")
-```
-
-Forma em bloco:
-
-```text
-se idade >= 18
-    mostrar("maior de idade")
+se media >= 7
+    mostrar("Aprovado")
 senao
-    mostrar("menor de idade")
+    mostrar("Reprovado")
 fim_se
 ```
 
-Os blocos `se` podem ser aninhados. `senao` é opcional na forma em bloco.
+Ao executar o programa, a interface apresenta os resultados na área de saída e as variáveis no painel correspondente.
 
-### Repetição
+## Estruturas de repetição
 
-`enquanto` repete um bloco enquanto sua condição numérica for diferente de
-zero:
+A linguagem também permite executar blocos de comandos utilizando `enquanto`.
 
 ```text
 cria contador = 1
+
 enquanto contador <= 3
     mostrar(contador)
     contador = contador + 1
 fim_enquanto
 ```
 
-A condição é reavaliada a cada iteração. O interpretador limita o bloco a
-10.000 repetições para evitar execução sem fim.
-
-### Comentários
-
-O caractere `#` inicia um comentário que vai até o fim da linha. Ele pode
-aparecer sozinho ou depois de um comando:
-
-```text
-# Calcula o dobro
-cria numero = 5
-mostrar(numero * 2) # resultado: 10
-```
-
-O caractere `#` dentro de um texto entre aspas é tratado como parte do texto.
-
-## Regras de tipos e erros
-
-- `+` soma dois números ou concatena quando pelo menos um operando é texto.
-- `-`, `*`, `/` e os sinais unários aceitam somente números.
-- Comparações aceitam dois números ou dois textos; misturar os tipos gera
-  erro da linguagem.
-- Condições de `se` e `enquanto` devem ser numéricas.
-- Divisão por zero gera erro explicativo.
-- Declarar uma variável repetida ou usar/atualizar uma variável inexistente
-  gera erro com orientação de correção.
-- O interpretador informa a posição do erro quando ela está disponível.
-
-Exemplos de decisões:
-
-| Código | Comportamento |
-|---|---|
-| `7 / 2` | `3.5` |
-| `"abc" + 2` | `"abc2"` |
-| `"abc" - 2` | Erro: `-` exige números |
-| `total = 5`, sem declaração anterior | Erro: declare `total` com `cria` |
-| `cria total = 1` duas vezes | Erro: use `=` para atualizar |
-| `1 < "dois"` | Erro: comparação entre tipos diferentes |
-| `se "sim" mostrar(1)` | Erro: a condição precisa ser numérica |
-
-## Gramática (EBNF simplificada)
-
-```ebnf
-programa      = { comando | comentario | linha_vazia } ;
-
-comando       = declaracao
-              | atribuicao
-              | mostrar
-              | explicar
-              | condicional
-              | repeticao
-              | expressao ;
-
-declaracao    = "cria", IDENTIFICADOR, "=", expressao ;
-atribuicao    = IDENTIFICADOR, "=", expressao ;
-mostrar       = "mostrar", "(", expressao, ")" ;
-explicar      = "explicar", "(", expressao, ")" ;
-
-condicional   = "se", expressao, comando
-              | "se", expressao, nova_linha, { comando },
-                [ "senao", nova_linha, { comando } ], "fim_se" ;
-
-repeticao     = "enquanto", expressao, nova_linha,
-                { comando }, "fim_enquanto" ;
-
-expressao     = comparacao ;
-comparacao    = adicao, { ("==" | "!=" | "<" | "<=" | ">" | ">="), adicao } ;
-adicao        = termo, { ("+" | "-"), termo } ;
-termo         = unario, { ("*" | "/"), unario } ;
-unario        = ("+" | "-"), unario | primario ;
-primario      = NUMERO | TEXTO | IDENTIFICADOR
-              | "(", expressao, ")" ;
-
-comentario    = "#", { qualquer_caractere_ate_fim_da_linha } ;
-```
-
-Identificadores começam com uma letra ASCII ou `_` e podem conter letras,
-números e `_`. A gramática acima é uma descrição simplificada das construções
-da linguagem; os detalhes de tokens e validação estão implementados no lexer
-e no parser.
-
-## Organização do interpretador
-
-1. `lexer.py`: transforma o código em tokens e identifica palavras reservadas,
-   números, textos, operadores e comentários.
-2. `parser.py`: verifica a estrutura dos tokens e constrói a AST por descida
-   recursiva.
-3. `ast_nodes.py`: define os nós da AST, incluindo operações, variáveis,
-   declaração, atribuição, exibição, explicação, condicionais e repetição.
-4. `evaluator.py`: avalia expressões, executa comandos, mantém variáveis e
-   produz a resolução passo a passo.
-5. `repl.py`: implementa o terminal interativo, a execução de expressões e a
-   leitura de arquivos `.cpm`.
-6. `errors.py`: define os erros léxicos, sintáticos e de avaliação.
-
 ## Testes automatizados
 
-Na pasta raiz do projeto, execute:
+Para executar os testes do interpretador, utilize o comando na pasta raiz:
 
-```console
+```bash
 python -m unittest discover -s tests -v
 ```
 
-Os testes verificam análise léxica e sintática, precedência, associatividade,
-variáveis, textos, comentários, resolução passo a passo, condicionais,
-repetições, erros e execução no REPL e por arquivo.
+## Objetivo educacional
 
-## Limitações atuais
+O C+- Studio busca tornar o contato com conceitos de programação mais acessível, oferecendo uma representação visual da execução dos programas.
 
-- Não há funções definidas pelo usuário.
-- Não há entrada de dados interativa dentro de um programa.
-- Não há tipos de dados declarados explicitamente.
-- Não há frações exatas; números decimais seguem a representação `float`.
-- Não há potenciação, raiz quadrada ou operador de resto.
-- Não há operadores lógicos compostos (`e`, `ou`, `nao`).
-- A linguagem foi desenvolvida para fins didáticos e não é uma sandbox para
-  executar código não confiável.
+A integração com o interpretador permite explorar conceitos como variáveis, expressões matemáticas, estruturas condicionais, repetição e avaliação de expressões, além de acompanhar os resultados produzidos pelo código.
+
+O projeto possui finalidade educacional e complementa o desenvolvimento da linguagem C+-.
