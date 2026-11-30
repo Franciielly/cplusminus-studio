@@ -1,0 +1,14 @@
+# Exemplo 1: tipo de dominio nota e decisao de aprovacao.
+cria aluno = "Maria"
+cria nota1 = nota(8.5)
+cria nota2 = nota(6.5)
+cria media = (8.5 + 6.5) / 2
+
+mostrar("Aluno: " + aluno)
+mostrar("Media: " + media)
+
+se nota1 >= nota(7)
+    mostrar("Nota 1 aprovada")
+senao
+    mostrar("Nota 1 abaixo da media")
+fim_se

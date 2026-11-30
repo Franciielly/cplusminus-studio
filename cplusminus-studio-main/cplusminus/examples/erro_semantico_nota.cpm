@@ -1,0 +1,3 @@
+# Exemplo propositalmente invalido: nota fora do intervalo permitido.
+cria nota_final = nota(12)
+mostrar(nota_final)

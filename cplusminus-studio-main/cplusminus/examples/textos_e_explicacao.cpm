@@ -1,0 +1,6 @@
+# Exemplo 3: textos, concatenacao e explicacao de expressao.
+cria disciplina = "Ciencia da Computacao"
+cria carga = 2 + 3 * 4
+mostrar("Disciplina: " + disciplina)
+mostrar("Carga calculada: " + carga)
+explicar(2 + 3 * 4)

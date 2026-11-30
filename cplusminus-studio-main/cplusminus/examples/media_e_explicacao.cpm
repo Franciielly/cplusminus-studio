@@ -1,0 +1,7 @@
+# Exemplo didatico: calcular a media de duas notas
+cria nota1 = 8
+cria nota2 = 6
+cria media = (nota1 + nota2) / 2
+
+mostrar("Media: " + media)
+explicar((nota1 + nota2) / 2)

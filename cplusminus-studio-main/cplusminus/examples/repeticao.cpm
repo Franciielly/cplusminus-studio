@@ -1,0 +1,6 @@
+# Exemplo 2: repeticao com contador.
+cria contador = 1
+enquanto contador <= 3
+    mostrar("Contagem: " + contador)
+    contador = contador + 1
+fim_enquanto
